@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+*.tar.gz
+
+# venv
+.venv/
+venv/
+env/
+
+# test / tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# otelescope runtime state
+.otelescope/
+*/sessions/*/spans.jsonl
+*/sessions/*/metrics.jsonl
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# build cruft that the sandbox couldn't delete
+UNKNOWN.egg-info/
+otelescope-0.1.0/

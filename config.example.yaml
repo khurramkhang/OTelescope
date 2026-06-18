@@ -1,0 +1,30 @@
+# ~/.otelescope/config.yaml  (or ./.otelescope.yaml per project)
+enabled: true                        # master switch (also OTELESCOPE_ENABLED=0/1)
+service_name: my-claude-project
+backend_profile: console             # console | file | otlp-generic | jaeger | grafana-tempo
+detect_hallucinations: false         # opt-in; flag-only, never blocking
+
+exporter:
+  endpoint: http://localhost:4317    # OTEL_EXPORTER_OTLP_ENDPOINT overrides
+  protocol: grpc                     # grpc | http/protobuf
+  headers: {}                        # vendor auth, e.g. {"x-api-key": "..."}
+  timeout_seconds: 10
+
+sampling:
+  strategy: parent_based_traceid_ratio
+  ratio: 1.0                         # 1.0 in dev; lower in prod, tail-sample errors at collector
+
+cost:
+  pricing_file: ""                   # empty -> packaged data/pricing.yaml
+  unknown_model_fallback: estimate   # estimate | zero | error
+
+redaction:
+  enabled: true
+  rules: [api_keys, emails, absolute_paths, env_values]
+
+thresholds:
+  tool_timeout_seconds:
+    default: 60
+    Bash: 120
+  cost_spike_factor: 3.0             # alert if a turn costs >3x rolling median
+  retry_window_seconds: 120

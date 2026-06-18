@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "otelescope"
+version = "0.1.0"
+description = "AI observability for Claude Code: turn hook lifecycle events into OpenTelemetry traces, metrics, and logs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["claude-code", "opentelemetry", "observability", "llm", "agents", "tracing", "cost"]
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+otlp = ["opentelemetry-sdk>=1.25", "opentelemetry-exporter-otlp-proto-grpc>=1.25"]
+cli = ["typer>=0.12"]
+dev = ["pytest>=8.0", "opentelemetry-sdk>=1.25", "typer>=0.12"]
+
+[project.scripts]
+otelescope = "otelescope.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["otelescope*"]
+
+[tool.setuptools.package-data]
+otelescope = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
